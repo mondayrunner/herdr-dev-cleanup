@@ -1,0 +1,6 @@
+{
+  "place": "none",
+  "palette": [
+    { "title": "Clean up dev processes", "command": "dev-cleanup.run", "words": "kill stop dev server workerd esbuild free memory" }
+  ]
+}
