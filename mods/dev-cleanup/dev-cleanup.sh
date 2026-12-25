@@ -111,8 +111,6 @@ n=$(echo "$list" | grep -c .)
 pids=$(echo "$list" | cut -f3 | tr ',\n' '  ')
 kill $pids 2>/dev/null
 sleep 2
+# Only what was picked above: a workerd or esbuild that is new or belongs to a service stays.
 kill -9 $pids 2>/dev/null
-# Anything that is still left without a parent goes too.
-rest=$(ps -Ao pid=,ppid=,comm= | awk '$2 == 1 && ($3 ~ /\/workerd$/ || $3 ~ /\/esbuild$/) { print $1 }')
-[ -n "$rest" ] && kill -9 $rest 2>/dev/null
 echo "$n"
