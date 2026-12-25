@@ -35,7 +35,7 @@ One row at the bottom of the sidebar that counts forgotten dev servers and lefto
     1. Processes whose command matches `(nuxt|nuxi|vite|next|astro|wrangler)… dev` and whose parent doesn't; walks up through pnpm, corepack, npm, yarn or bun wrappers; takes the whole subtree.
     2. Processes with parent 1 that are workerd or esbuild, nuxt/vite/wrangler code from `node_modules`, `mcp-server-*`, `.output/server/index.mjs`, or `vite|astro|hyperframes preview`.
   - Skips a target when its tree's commands or its working folder match a path from `~/Library/LaunchAgents/*.plist` or `~/.config/systemd/user/*.service` (under `$HOME`, not `$HOME` or `~/Library` itself), or `KEEP`.
-  - `--count`, `--list` (pid, hours, folder, command), or no argument: `kill` all tree pids, wait 2 s, `kill -9`, then `kill -9` any workerd/esbuild left with parent 1. Prints the number of targets.
+  - `--count`, `--list` (pid, hours, folder, command), or no argument: `kill` all tree pids, wait 2 s, `kill -9` those same pids. It never kills anything outside the targets, so `MIN_AGE`, services and `KEEP` always hold. Prints the number of targets.
 - Art: `archive.svg` (Lucide archive, 24×24, stroke `currentColor`).
 
 ## Watch out
